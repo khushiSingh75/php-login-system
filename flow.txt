@@ -1,0 +1,51 @@
+LOGIN SYSTEM
+
+
+-------REGISTER-------
+User fills form
+    ↓
+Validation check
+    ↓
+Email exists? ❌ stop
+    ↓
+Hash password
+    ↓
+Insert into DB
+
+
+-------LOGIN-------
+User enters email & password
+        ↓
+POST request sent
+        ↓
+PHP receives data
+        ↓
+Validation
+        ↓
+Check email in DB
+        ↓
+User found?
+   ↓           ↓
+  No          Yes
+  ↓            ↓
+Error     Verify password
+              ↓
+        Correct?
+         ↓      ↓
+        No     Yes
+        ↓       ↓
+   Error   Create session
+                  ↓
+             Redirect
+                  ↓
+            Dashboard
+
+-------DASHBOARD-------
+User opens dashboard.php
+        ↓
+session_start()
+        ↓
+Check: is user_id set?
+        ↓
+   No → redirect to login ❌
+   Yes → show dashboard ✔️
